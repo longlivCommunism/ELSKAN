@@ -2003,18 +2003,18 @@ def solve_crack_kanELM(x_inferior=1000, y_inferior=50, bc_weight=1., ic_weight=1
     xy_low_in = np.c_[xli.ravel(), yli.ravel()]
     xy_low_sample = xy_low_in[np.random.choice(len(xy_low_in), size=2048, replace=False)]
     bc_up_up = np.column_stack([np.linspace(-1, 1, 500), np.ones(500)])[np.random.choice(500, 256, replace=False)]
-    bc_up_down = np.column_stack([np.linspace(-1, 0, 500), np.full(500, 1e-8)])[np.random.choice(500, 50, replace=False)]
+    bc_up_down = np.column_stack([np.linspace(-1, 0, 500), np.full(500, 1e-8)])[np.random.choice(500, 256, replace=False)]
     bc_up_right = np.column_stack([np.ones(500), np.linspace(0, 1, 500)])[np.random.choice(500, 128, replace=False)]
     bc_up_left = np.column_stack([-np.ones(500), np.linspace(0, 1, 500)])[np.random.choice(500, 128, replace=False)]
     bc_up = np.vstack([bc_up_up, bc_up_down, bc_up_right, bc_up_left])
     T_bc_up = getSourceItem(bc_up)[:, np.newaxis]
     bc_down_up = np.column_stack([np.linspace(-1, 1, 500), -np.ones(500)])[np.random.choice(500, 256, replace=False)]
-    bc_down_down = np.column_stack([np.linspace(-1, 0, 500), np.full(500, -1e-8)])[np.random.choice(500, 50, replace=False)]
+    bc_down_down = np.column_stack([np.linspace(-1, 0, 500), np.full(500, -1e-8)])[np.random.choice(500, 256, replace=False)]
     bc_down_right = np.column_stack([np.ones(500), np.linspace(-1, 0, 500)])[np.random.choice(500, 128, replace=False)]
     bc_down_left = np.column_stack([-np.ones(500), np.linspace(-1, 0, 500)])[np.random.choice(500, 128, replace=False)]
     bc_down = np.vstack([bc_down_up, bc_down_down, bc_down_right, bc_down_left])
     T_bc_down = getSourceItem(bc_down)[:, np.newaxis]
-    random_id_inter = np.random.choice(3000, 100, replace=False)
+    random_id_inter = np.random.choice(3000, 1000, replace=False)
     xy_intface_sample = np.column_stack([np.linspace(0, 1, 3000), np.zeros(3000)])[random_id_inter]
     '''
     plt.figure(figsize=(6, 4.8))
@@ -2228,21 +2228,28 @@ def solve_crack_cKANELM_single(
     xy_up_in = np.c_[xx.ravel(), yy.ravel()]
     xx, yy = np.meshgrid(x_train, y_train_down, indexing='ij')
     xy_down_in = np.c_[xx.ravel(), yy.ravel()]
-    xy_interior = np.vstack([xy_up_in, xy_down_in])
+    xy_up_sample = xy_up_in[np.random.choice(len(xy_up_in), size=2048, replace=False)]
+    xy_down_sample = xy_down_in[np.random.choice(len(xy_down_in), size=2048, replace=False)]
+    xy_interior = np.vstack([xy_up_sample, xy_down_sample])
 
     N_edge = 500
     x_edge = np.linspace(-1., 1., N_edge)
     y_edge_up = np.linspace(0., 1., N_edge)
     y_edge_down = np.linspace(-1., 0., N_edge)
+    x_crack = np.linspace(-1., 0., N_edge)
+
+    def pick(arr, k):
+        return arr[np.random.choice(N_edge, k, replace=False)]
+
     bc = np.vstack([
-        np.column_stack([x_edge, np.ones(N_edge)]),
-        np.column_stack([x_edge, -np.ones(N_edge)]),
-        np.column_stack([np.ones(N_edge), y_edge_up]),
-        np.column_stack([-np.ones(N_edge), y_edge_up]),
-        np.column_stack([np.ones(N_edge), y_edge_down]),
-        np.column_stack([-np.ones(N_edge), y_edge_down]),
-        np.column_stack([x_edge[x_edge <= 0.], np.full(np.count_nonzero(x_edge <= 0.), 1e-8)]),
-        np.column_stack([x_edge[x_edge <= 0.], np.full(np.count_nonzero(x_edge <= 0.), -1e-8)]),
+        pick(np.column_stack([x_edge, np.ones(N_edge)]), 256),
+        pick(np.column_stack([x_edge, -np.ones(N_edge)]), 256),
+        pick(np.column_stack([np.ones(N_edge), y_edge_up]), 128),
+        pick(np.column_stack([-np.ones(N_edge), y_edge_up]), 128),
+        pick(np.column_stack([np.ones(N_edge), y_edge_down]), 128),
+        pick(np.column_stack([-np.ones(N_edge), y_edge_down]), 128),
+        pick(np.column_stack([x_crack, np.full(N_edge, 1e-8)]), 256),
+        pick(np.column_stack([x_crack, np.full(N_edge, -1e-8)]), 256),
     ])
     T_bc = get_source_item(bc)[:, None]
 
