@@ -1069,7 +1069,7 @@ def solve_2d_diffusion_pikan(x_interfior=921, x_boundary=240, bc_weight=100., l2
     analy_xf_t = torch.from_numpy(analy_xf).to(device=device, dtype=dtype)
 
     model = efficentKAN(width,
-                        grid_size=100,
+                        grid_size=20,
                         spline_order=3,
                         scale_noise=0.1,
                         scale_base=1.0,
