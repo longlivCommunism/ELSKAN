@@ -1047,7 +1047,7 @@ def solve_2d_diffusion(x_interfior=921, x_boundary=240, bc_weight=1., l2_reg=0.,
 
 
 def solve_2d_diffusion_pikan(x_interfior=921, x_boundary=240, bc_weight=100., l2_reg=0., hidden_nodes=None):
-    width = [2, 10, 1]
+    width = [2, 5, 5, 1]
     if hidden_nodes is None:
         hidden_nodes = (x_interfior + x_boundary)
 
