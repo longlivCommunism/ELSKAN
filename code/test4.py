@@ -2014,7 +2014,7 @@ def solve_crack_kanELM(x_inferior=1000, y_inferior=50, bc_weight=1., ic_weight=1
     bc_down_left = np.column_stack([-np.ones(500), np.linspace(-1, 0, 500)])[np.random.choice(500, 128, replace=False)]
     bc_down = np.vstack([bc_down_up, bc_down_down, bc_down_right, bc_down_left])
     T_bc_down = getSourceItem(bc_down)[:, np.newaxis]
-    random_id_inter = np.random.choice(3000, 1000, replace=False)
+    random_id_inter = np.random.choice(3000, 100, replace=False)
     xy_intface_sample = np.column_stack([np.linspace(0, 1, 3000), np.zeros(3000)])[random_id_inter]
     '''
     plt.figure(figsize=(6, 4.8))
@@ -2132,7 +2132,7 @@ def solve_crack_ELM(x_inferior=1000, y_inferior=50, bc_weight=1., ic_weight=1., 
     bc_down_left = np.column_stack([-np.ones(500), np.linspace(-1, 0, 500)])[np.random.choice(500, 128, replace=False)]
     bc_down = np.vstack([bc_down_up, bc_down_down, bc_down_right, bc_down_left])
     T_bc_down = getSourceItem(bc_down)[:, np.newaxis]
-    random_id_inter = np.random.choice(3000, 1000, replace=False)
+    random_id_inter = np.random.choice(3000, 100, replace=False)
     xy_intface_sample = np.column_stack([np.linspace(0, 1, 3000), np.zeros(3000)])[random_id_inter]
 
     xy_up_sample_t = torch.from_numpy(xy_up_sample).to(device=device, dtype=dtype)
@@ -3014,7 +3014,7 @@ if __name__ == '__main__':
     # solve_wave_ELMSOV(hidden_nodes=3000)
     # print("--------------------------------")
     # solve_crack_kanELM(hidden=110)
-    solve_crack_ELM(hidden_dim=500)
+    solve_crack_ELM(hidden_dim=1000)
     # solve_crack_cKANELM_single(hidden_nodes=1000)
     # solve_wave_cKANELM_single(hidden_nodes=1000)
     # solve_wave_cKANELM_add_fusion(hidden_nodes=1000)
